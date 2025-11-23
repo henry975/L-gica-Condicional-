@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lógica Condicional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #2b2d42;
+            --slide-bg: #edf2f4;
+            --primary: #ef233c;
+            --secondary: #d90429;
+            --text-dark: #2b2d42;
+            --code-bg: #1e1e1e;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .presentation-box {
+            width: 800px;
+            height: 500px;
+            background-color: var(--slide-bg);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Diapositivas */
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 50px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Bloques de código simulado */
+        .code-block {
+            background: var(--code-bg);
+            color: #00ff9d;
+            font-family: 'Roboto Mono', monospace;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 1rem;
+            border-left: 5px solid var(--primary);
+        }
+
+        .keyword { color: #ff79c6; }
+        .condition { color: #f1fa8c; }
+        .action { color: #8be9fd; }
+
+        /* Elemento interactivo Semáforo */
+        .traffic-light-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-top: 5px;
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .traffic-light {
+            background: #333;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .light {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #555;
+            transition: background 0.3s;
+        }
+
+        .light.red.on { background: #ff0000; box-shadow: 0 0 20px #ff0000; }
+        .light.green.on { background: #00ff00; box-shadow: 0 0 20px #00ff00; }
+
+        .logic-text {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 1.1rem;
+        }
+
+        /* Navegación */
+        .nav-buttons {
+            position: absolute;
+            bottom: 30px;
+            right: 50px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background: var(--text-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn:hover { background: var(--primary); }
+
+        .progress-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50px;
+            font-weight: bold;
+            color: #aaa;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-box">
+        
+        <div class="slide active" id="s1">
+            <i class="fa-solid fa-code-branch" style="font-size: 4rem; color: var(--primary); margin-bottom: 20px;"></i>
+            <h1>Lógica Condicional</h1>
+            <p>En la vida y en la programación, todo se trata de decisiones.<br>Descubre el poder del <strong>"SI..."</strong> y el <strong>"ENTONCES..."</strong>.</p>
+        </div>
+
+        <div class="slide" id="s2">
+            <h2>La Estructura Mágica</h2>
+            <p>La computadora evalúa una condición. Si es <strong>VERDADERA</strong>, hace algo. Si es falsa, lo ignora.</p>
+            
+            <div class="code-block">
+                <span class="keyword">SI</span> (<span class="condition">Está lloviendo</span>) <span class="keyword">ENTONCES</span><br>
+                &nbsp;&nbsp;<span class="action">Abrir paraguas();</span><br>
+                <span class="keyword">FIN SI</span>
+            </div>
+            
+            <p style="margin-top: 15px; font-size: 0.9rem;">Si NO está lloviendo, simplemente sigues caminando. No abres el paraguas.</p>
+        </div>
+
+        <div class="slide" id="s3">
+            <h2>Ejemplo Real: El Semáforo</h2>
+            <p>Toca los botones para probar la lógica del robot conductor.</p>
+
+            <div class="traffic-light-container">
+                <div class="traffic-light">
+                    <div class="light red" id="redLight"></div>
+                    <div class="light green on" id="greenLight"></div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <button class="btn" onclick="setLight('green')" style="background: #2ecc71;">Poner Verde</button>
+                    <button class="btn" onclick="setLight('red')" style="background: #e74c3c;">Poner Rojo</button>
+                </div>
+
+                <div class="logic-text" id="logicOutput">
+                    Condición: VERDE<br>
+                    <span style="color:green">>> ACCIÓN: AVANZAR</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-indicator" id="prog">1 / 3</div>
+        <div class="nav-buttons">
+            <button class="btn" onclick="nextSlide()">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 3;
+
+        function nextSlide() {
+            document.getElementById(`s${current}`).classList.remove('active');
+            current++;
+            if (current > total) current = 1; // Loop
+            document.getElementById(`s${current}`).classList.add('active');
+            document.getElementById('prog').innerText = `${current} / ${total}`;
+        }
+
+        function setLight(color) {
+            const red = document.getElementById('redLight');
+            const green = document.getElementById('greenLight');
+            const output = document.getElementById('logicOutput');
+
+            if (color === 'red') {
+                red.classList.add('on');
+                green.classList.remove('on');
+                output.innerHTML = `Condición: ROJO<br><span style="color:red">>> ACCIÓN: DETENERSE</span>`;
+            } else {
+                green.classList.add('on');
+                red.classList.remove('on');
+                output.innerHTML = `Condición: VERDE<br><span style="color:green">>> ACCIÓN: AVANZAR</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
